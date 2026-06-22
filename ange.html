@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site de Ange</title>
+    <style>
+        /* Réinitialisation */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        /* On crée une grille avec CSS Grid */
+        body {
+            display: grid;
+            grid-template-rows: 120px 1fr 60px;
+            grid-template-columns: 250px 1fr;
+            grid-template-areas:
+                "entete  entete"
+                "menu    contenu"
+                "pied    pied";
+        }
+        
+        /* On place chaque iframe dans sa zone */
+        .iframe-entete {
+            grid-area: entete;
+        }
+        
+        .iframe-menu {
+            grid-area: menu;
+        }
+        
+        .iframe-contenu {
+            grid-area: contenu;
+        }
+        
+        .iframe-pied {
+            grid-area: pied;
+        }
+        
+        /* On enlève les bordures des iframes */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <iframe src="entete.html" class="iframe-entete"></iframe>
+    <iframe src="menu.html" class="iframe-menu"></iframe>
+    <iframe src="accueil.html" name="contenu" class="iframe-contenu"></iframe>
+    <iframe src="pied.html" class="iframe-pied"></iframe>
+</body>
+</html>
